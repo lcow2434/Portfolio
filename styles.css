@@ -1,0 +1,124 @@
+:root {
+  --bg: #0b0c10;
+  --surface: #111217;
+  --text: #e6e6e6;
+  --muted: #a8a8a8;
+  --brand: #6EE7B7;
+  --brand-ink: #064E3B;
+  --ring: rgba(110,231,183,.55);
+  --card: #151722;
+  --border: #232534;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+:root.light {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --brand: #0ea5e9;
+  --brand-ink: #082f49;
+  --ring: rgba(14,165,233,.35);
+  --card: #f8fafc;
+  --border: #e2e8f0;
+  --shadow: 0 10px 30px rgba(2,6,23,.08);
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+}
+a { color: inherit; text-decoration: none }
+img { max-width: 100%; display: block }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: 14px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.btn-primary { background: var(--brand); color: var(--brand-ink); border-color: transparent }
+.btn-ghost { background: transparent }
+.btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px }
+
+/* Header */
+header { position: sticky; top: 0; z-index: 100;
+  backdrop-filter: saturate(140%) blur(6px);
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 70px }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .2px }
+.brand .logo { width: 36px; height: 36px; border-radius: 10px;
+  background: conic-gradient(from 210deg, var(--brand), transparent 65%);
+  box-shadow: inset 0 0 0 2px var(--border);
+}
+nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0 }
+nav a { padding: 10px 12px; border-radius: 10px; color: var(--muted) }
+nav a.active { color: var(--text); background: color-mix(in oklab, var(--card) 75%, transparent) }
+.controls { display: flex; align-items: center; gap: 10px }
+.hamburger { display: none; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 8px 10px }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; padding: 64px 0 24px; align-items: center }
+.hero h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.05; margin: 0 0 14px }
+.hero p.lede { color: var(--muted); font-size: clamp(16px, 2.5vw, 18px); margin: 0 0 24px }
+
+/* Sections */
+section { padding: 64px 0 }
+section h2 { font-size: 28px; margin: 0 0 16px }
+.muted { color: var(--muted) }
+
+/* Chips & grids */
+.chips { display: flex; flex-wrap: wrap; gap: 10px }
+.chip { padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 65%, transparent); font-size: 14px }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px }
+.col-4 { grid-column: span 4 }
+.col-6 { grid-column: span 6 }
+.col-12 { grid-column: span 12 }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; box-shadow: var(--shadow) }
+.card .content { padding: 16px }
+.card h3 { margin: 0 0 8px; font-size: 18px }
+.card p { margin: 0 0 12px; color: var(--muted) }
+.card .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px }
+.tag { font-size: 12px; padding: 6px 10px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 24px }
+.timeline:before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border) }
+.item { position: relative; margin: 0 0 20px; padding-left: 12px }
+.item:before { content: ""; position: absolute; left: -10px; top: 6px; width: 10px; height: 10px; background: var(--brand); border-radius: 50% }
+
+/* Contact */
+form { display: grid; gap: 12px; max-width: 560px }
+input, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text) }
+input::placeholder, textarea::placeholder { color: var(--muted) }
+.help { font-size: 13px; color: var(--muted) }
+
+/* Footer */
+footer { padding: 32px 0; border-top: 1px solid var(--border); color: var(--muted) }
+.row { display: flex; gap: 12px; flex-wrap: wrap }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease }
+.revealed { opacity: 1; transform: none }
+
+/* Skills visual list */
+.skill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 8px }
+.skill { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 65%, transparent); border-radius: 12px }
+.skill img { width: 22px; height: 22px; border-radius: 4px }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 24px }
+  nav ul { display: none }
+  nav ul.open { display: flex; position: absolute; top: 70px; left: 0; right: 0; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--border) }
+  .hamburger { display: inline-flex }
+  .col-4, .col-6 { grid-column: span 12 }
+}
